@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Change Orientation | PDF Tools</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo"><i class="fa-solid fa-file-pdf"></i> PDF Tools</a>
+      </div>
+      <div class="nav-center">
+        <ul class="nav-menu">
+          <li class="dropdown">
+            <a href="#" class="dropbtn">TOOLS <i class="fa-solid fa-chevron-down" style="font-size:0.8rem"></i></a>
+            <div class="dropdown-content">
+              <div class="dropdown-column">
+                <h4>Page Management</h4>
+                <a href="merge.html">Merge PDF</a>
+                <a href="split.html">Split PDF</a>
+                <a href="reorder.html">Reorder Pages</a>
+                <a href="delete-pages.html">Delete Pages</a>
+                <a href="extract-pages.html">Extract Pages</a>
+                <a href="duplicate-pages.html">Duplicate Pages</a>
+                <a href="remove-blank-pages.html">Remove Blank Pages</a>
+
+                <h4 style="margin-top:1.5rem">Security</h4>
+                <a href="protect-pdf.html">Protect PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Conversion Tools</h4>
+                <a href="jpg-to-pdf.html">JPG to PDF</a>
+                <a href="png-to-pdf.html">PNG to PDF</a>
+                <a href="webp-to-pdf.html">WEBP to PDF</a>
+                <a href="images-to-pdf.html">Images to PDF</a>
+                <div style="height:5px;"></div>
+                <a href="pdf-to-jpg.html">PDF to JPG</a>
+                <a href="pdf-to-png.html">PDF to PNG</a>
+                <a href="pdf-pages-to-images.html">PDF Pages to Images</a>
+                <div style="height:5px;"></div>
+                <a href="txt-to-pdf.html">TXT to PDF</a>
+                <a href="html-to-pdf.html">HTML to PDF</a>
+                <a href="csv-to-pdf.html">CSV to PDF</a>
+                <a href="json-to-pdf.html">JSON to PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Watermark & Metadata</h4>
+                <a href="add-watermark.html">Add Text Watermark</a>
+                <a href="add-image-watermark.html">Add Image Watermark</a>
+                <a href="add-page-numbers.html">Add Page Numbers</a>
+                <a href="add-header-footer.html">Add Header/Footer</a>
+                <div style="height:5px;"></div>
+                <a href="metadata-viewer.html">View Metadata</a>
+                <a href="metadata-editor.html">Edit Metadata</a>
+                <a href="metadata-remover.html">Remove Metadata</a>
+                <a href="pdf-to-text.html">Extract Text</a>
+                
+                <h4 style="margin-top:1.5rem">Layout & Utils</h4>
+                <a href="crop-pdf.html">Crop PDF</a>
+                <a href="resize-pdf.html">Resize PDF</a>
+                <a href="change-orientation.html">Change Orientation</a>
+                <a href="rotate.html">Rotate PDF</a>
+                <a href="compress.html">Compress PDF</a>
+                <a href="preview-pdf.html">Preview PDF</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="tool-header">
+      <h1>Change Orientation</h1><p>Swap between portrait and landscape alignment.</p>
+    </div>
+    <div class="upload-container" id="uploadContainer">
+      <i class="fa-solid fa-cloud-arrow-up"></i><h3>Drag and drop a PDF here</h3>
+      <button class="btn" id="selectFileBtn">Select PDF file</button>
+      <input type="file" id="fileInput" accept=".pdf">
+    </div>
+    <div class="workspace" id="workspace">
+      <div class="file-list" id="fileList"></div>
+      <div class="workspace-actions">
+        <button class="btn" id="processBtn">Change <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="result-area" id="resultArea">
+      <i class="fa-solid fa-circle-check result-icon"></i><h2>Orientation changed!</h2>
+      <div class="result-actions">
+        <button class="btn" id="downloadBtn"><i class="fa-solid fa-download"></i> Download</button>
+        <a href="change-orientation.html" class="btn secondary">Start over</a>
+      </div>
+    </div>
+  </main>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div><div class="loading-text">Processing...</div>
+  </div>
+  <script src="js/script.js"></script><script src="js/pdf-tools.js"></script>
+  <script>
+    let selectedFile = null;
+    function handleFiles(files) { if (files.length > 0 && files[0].type === 'application/pdf') { selectedFile = files[0]; UI.showWorkspace(); } }
+    document.getElementById('processBtn').addEventListener('click', async () => {
+      if (!selectedFile) return;
+      UI.showLoading();
+      try {
+        const resultBlob = await PDFTools.changeOrientation(selectedFile);
+        UI.hideLoading(); UI.showResult();
+        document.getElementById('downloadBtn').onclick = () => UI.downloadFile(resultBlob, 'oriented.pdf');
+      } catch (e) {
+        UI.hideLoading(); alert(`Error: ${e.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

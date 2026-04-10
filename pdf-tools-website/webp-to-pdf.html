@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WEBP to PDF | PDF Tools</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo"><i class="fa-solid fa-file-pdf"></i> PDF Tools</a>
+      </div>
+      <div class="nav-center">
+        <ul class="nav-menu">
+          <li class="dropdown">
+            <a href="#" class="dropbtn">TOOLS <i class="fa-solid fa-chevron-down" style="font-size:0.8rem"></i></a>
+            <div class="dropdown-content">
+              <div class="dropdown-column">
+                <h4>Page Management</h4>
+                <a href="merge.html">Merge PDF</a>
+                <a href="split.html">Split PDF</a>
+                <a href="reorder.html">Reorder Pages</a>
+                <a href="delete-pages.html">Delete Pages</a>
+                <a href="extract-pages.html">Extract Pages</a>
+                <a href="duplicate-pages.html">Duplicate Pages</a>
+                <a href="remove-blank-pages.html">Remove Blank Pages</a>
+
+                <h4 style="margin-top:1.5rem">Security</h4>
+                <a href="protect-pdf.html">Protect PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Conversion Tools</h4>
+                <a href="jpg-to-pdf.html">JPG to PDF</a>
+                <a href="png-to-pdf.html">PNG to PDF</a>
+                <a href="webp-to-pdf.html">WEBP to PDF</a>
+                <a href="images-to-pdf.html">Images to PDF</a>
+                <div style="height:5px;"></div>
+                <a href="pdf-to-jpg.html">PDF to JPG</a>
+                <a href="pdf-to-png.html">PDF to PNG</a>
+                <a href="pdf-pages-to-images.html">PDF Pages to Images</a>
+                <div style="height:5px;"></div>
+                <a href="txt-to-pdf.html">TXT to PDF</a>
+                <a href="html-to-pdf.html">HTML to PDF</a>
+                <a href="csv-to-pdf.html">CSV to PDF</a>
+                <a href="json-to-pdf.html">JSON to PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Watermark & Metadata</h4>
+                <a href="add-watermark.html">Add Text Watermark</a>
+                <a href="add-image-watermark.html">Add Image Watermark</a>
+                <a href="add-page-numbers.html">Add Page Numbers</a>
+                <a href="add-header-footer.html">Add Header/Footer</a>
+                <div style="height:5px;"></div>
+                <a href="metadata-viewer.html">View Metadata</a>
+                <a href="metadata-editor.html">Edit Metadata</a>
+                <a href="metadata-remover.html">Remove Metadata</a>
+                <a href="pdf-to-text.html">Extract Text</a>
+                
+                <h4 style="margin-top:1.5rem">Layout & Utils</h4>
+                <a href="crop-pdf.html">Crop PDF</a>
+                <a href="resize-pdf.html">Resize PDF</a>
+                <a href="change-orientation.html">Change Orientation</a>
+                <a href="rotate.html">Rotate PDF</a>
+                <a href="compress.html">Compress PDF</a>
+                <a href="preview-pdf.html">Preview PDF</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="tool-header">
+      <h1>WEBP to PDF</h1><p>Convert WEBP images to PDF format.</p>
+    </div>
+    <div class="upload-container" id="uploadContainer">
+      <i class="fa-solid fa-cloud-arrow-up"></i><h3>Drag and drop WEBPs here</h3>
+      <button class="btn" id="selectFileBtn">Select Images</button>
+      <input type="file" id="fileInput" accept="image/webp" multiple>
+    </div>
+    <div class="workspace" id="workspace">
+      <div class="file-list" id="fileList"></div>
+      <div class="workspace-actions">
+        <button class="btn" id="processBtn">Convert <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="result-area" id="resultArea">
+      <i class="fa-solid fa-circle-check result-icon"></i><h2>Converted!</h2>
+      <div class="result-actions">
+        <button class="btn" id="downloadBtn"><i class="fa-solid fa-download"></i> Download</button>
+        <a href="webp-to-pdf.html" class="btn secondary">Start over</a>
+      </div>
+    </div>
+  </main>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div><div class="loading-text">Converting...</div>
+  </div>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <i class="fa-solid fa-file-pdf"></i> PDF Tools
+        </div>
+        <p style="margin-top:1rem;color:var(--text-secondary);max-width:300px;">
+          The ultimate suite of completely free, secure, and client-side PDF tools. No servers, no tracking.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="merge.html">Merge PDF</a></li>
+          <li><a href="split.html">Split PDF</a></li>
+          <li><a href="compress.html">Compress PDF</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+          <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+          <li><a href="txt-to-pdf.html">TXT to PDF</a></li>
+          <li><a href="metadata-editor.html">Edit Metadata</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PDF Tools. Built with fully vanilla client-side frameworks.</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script><script src="js/pdf-tools.js"></script>
+  <script>
+    let selectedFiles = [];
+    function handleFiles(files) { 
+      if (files.length > 0) { 
+        for(const f of files) { if(f.type === 'image/webp') selectedFiles.push(f); }
+        document.getElementById('fileList').innerText = selectedFiles.map(f => f.name).join(', ');
+        UI.showWorkspace(); 
+      } 
+    }
+    
+    // Convert WebP directly to PNG Blob via Canvas so pdf-lib accepts it
+    const webpToPngBlob = (file) => {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+             const cvs = document.createElement('canvas');
+             cvs.width = img.width; cvs.height = img.height;
+             cvs.getContext('2d').drawImage(img, 0, 0);
+             cvs.toBlob(blob => resolve(new File([blob], file.name.replace('.webp','.png'), {type: 'image/png'})), 'image/png');
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    };
+
+    document.getElementById('processBtn').addEventListener('click', async () => {
+      if (selectedFiles.length === 0) return;
+      UI.showLoading();
+      try {
+        const pngFiles = await Promise.all(selectedFiles.map(webpToPngBlob));
+        const resultBlob = await PDFTools.imagesToPdf(pngFiles);
+        UI.hideLoading(); UI.showResult();
+        document.getElementById('downloadBtn').onclick = () => UI.downloadFile(resultBlob, 'webp-converted.pdf');
+      } catch (e) {
+        UI.hideLoading(); alert(`Error: ${e.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

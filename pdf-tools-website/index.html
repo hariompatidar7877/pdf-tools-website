@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Tools | Every tool you need to work with PDFs in one place</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo"><i class="fa-solid fa-file-pdf"></i> PDF Tools</a>
+      </div>
+      <div class="nav-center">
+        <ul class="nav-menu">
+          <li class="dropdown">
+            <a href="#" class="dropbtn">TOOLS <i class="fa-solid fa-chevron-down" style="font-size:0.8rem"></i></a>
+            <div class="dropdown-content">
+              <div class="dropdown-column">
+                <h4>Page Management</h4>
+                <a href="merge.html">Merge PDF</a>
+                <a href="split.html">Split PDF</a>
+                <a href="reorder.html">Reorder Pages</a>
+                <a href="delete-pages.html">Delete Pages</a>
+                <a href="extract-pages.html">Extract Pages</a>
+                <a href="duplicate-pages.html">Duplicate Pages</a>
+                <a href="remove-blank-pages.html">Remove Blank Pages</a>
+
+                <h4 style="margin-top:1.5rem">Security</h4>
+                <a href="protect-pdf.html">Protect PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Conversion Tools</h4>
+                <a href="jpg-to-pdf.html">JPG to PDF</a>
+                <a href="png-to-pdf.html">PNG to PDF</a>
+                <a href="webp-to-pdf.html">WEBP to PDF</a>
+                <a href="images-to-pdf.html">Images to PDF</a>
+                <div style="height:5px;"></div>
+                <a href="pdf-to-jpg.html">PDF to JPG</a>
+                <a href="pdf-to-png.html">PDF to PNG</a>
+                <a href="pdf-pages-to-images.html">PDF Pages to Images</a>
+                <div style="height:5px;"></div>
+                <a href="txt-to-pdf.html">TXT to PDF</a>
+                <a href="html-to-pdf.html">HTML to PDF</a>
+                <a href="csv-to-pdf.html">CSV to PDF</a>
+                <a href="json-to-pdf.html">JSON to PDF</a>
+              </div>
+              <div class="dropdown-column">
+                <h4>Watermark & Metadata</h4>
+                <a href="add-watermark.html">Add Text Watermark</a>
+                <a href="add-image-watermark.html">Add Image Watermark</a>
+                <a href="add-page-numbers.html">Add Page Numbers</a>
+                <a href="add-header-footer.html">Add Header/Footer</a>
+                <div style="height:5px;"></div>
+                <a href="metadata-viewer.html">View Metadata</a>
+                <a href="metadata-editor.html">Edit Metadata</a>
+                <a href="metadata-remover.html">Remove Metadata</a>
+                <a href="pdf-to-text.html">Extract Text</a>
+                
+                <h4 style="margin-top:1.5rem">Layout & Utils</h4>
+                <a href="crop-pdf.html">Crop PDF</a>
+                <a href="resize-pdf.html">Resize PDF</a>
+                <a href="change-orientation.html">Change Orientation</a>
+                <a href="rotate.html">Rotate PDF</a>
+                <a href="compress.html">Compress PDF</a>
+                <a href="preview-pdf.html">Preview PDF</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Every tool you need to work with PDFs</h1>
+      <p>100% free, runs entirely in your browser. No files are uploaded to any server. Secure, fast, and fully client-side.</p>
+    </section>
+
+    <!-- Page Management Tools -->
+    <section class="category-section">
+      <div class="category-header">
+        <h2 class="category-title"><i class="fa-solid fa-layer-group"></i> Page Management</h2>
+        <hr class="category-divider">
+      </div>
+      <div class="tools-grid">
+        <a href="merge.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-object-group"></i></div><h3>Merge PDF</h3><p>Combine PDFs in the order you want.</p></a>
+        <a href="split.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-scissors"></i></div><h3>Split PDF</h3><p>Separate one page or a whole set of pages.</p></a>
+        <a href="reorder.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-arrow-down-up-across-line"></i></div><h3>Reorder Pages</h3><p>Shuffle or arrange your PDF pages as needed.</p></a>
+        <a href="extract-pages.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-file-export"></i></div><h3>Extract Pages</h3><p>Pull out selected pages cleanly.</p></a>
+        <a href="duplicate-pages.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-copy"></i></div><h3>Duplicate Pages</h3><p>Make exact copies of targeted pages.</p></a>
+        <a href="remove-blank-pages.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-eraser"></i></div><h3>Remove Blank Pages</h3><p>Automatically scrub empty pages.</p></a>
+        <a href="delete-pages.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-trash-can"></i></div><h3>Delete Pages</h3><p>Remove pages you simply don't need.</p></a>
+      </div>
+    </section>
+
+    <!-- Conversion Tools -->
+    <section class="category-section">
+      <div class="category-header">
+        <h2 class="category-title"><i class="fa-solid fa-exchange-alt"></i> Conversion Tools</h2>
+        <hr class="category-divider">
+      </div>
+      <div class="tools-grid">
+        <a href="jpg-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-file-image"></i></div><h3>JPG to PDF</h3><p>Convert JPG images to PDF format.</p></a>
+        <a href="png-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-regular fa-image"></i></div><h3>PNG to PDF</h3><p>Transform transparent PNGs to PDF pages.</p></a>
+        <a href="webp-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-brands fa-chrome"></i></div><h3>WEBP to PDF</h3><p>Convert modern web images to PDF.</p></a>
+        <a href="images-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-images"></i></div><h3>Images to PDF</h3><p>Batch multiple images into one file.</p></a>
+        <a href="pdf-to-jpg.html" class="tool-card"><div class="icon-container"><i class="fa-regular fa-file-image"></i></div><h3>PDF to JPG</h3><p>Convert PDF pages to JPG images.</p></a>
+        <a href="pdf-to-png.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-image"></i></div><h3>PDF to PNG</h3><p>Extract hi-res PNGs from PDF.</p></a>
+        <a href="pdf-pages-to-images.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-file-export"></i></div><h3>Export Pages as Images</h3><p>Download a zipped archive of pages.</p></a>
+        <a href="txt-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-file-lines"></i></div><h3>TXT to PDF</h3><p>Turn basic text into clean PDFs.</p></a>
+        <a href="html-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-brands fa-html5"></i></div><h3>HTML to PDF</h3><p>Render DOM code directly to a PDF.</p></a>
+        <a href="csv-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-table"></i></div><h3>CSV to PDF</h3><p>Generate grid tables from CSV.</p></a>
+        <a href="json-to-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-brands fa-node-js"></i></div><h3>JSON to PDF</h3><p>Generate tables from JSON arrays.</p></a>
+      </div>
+    </section>
+
+    <!-- Watermark & Data Tools -->
+    <section class="category-section">
+      <div class="category-header">
+        <h2 class="category-title"><i class="fa-solid fa-stamp"></i> Watermark & Metadata</h2>
+        <hr class="category-divider">
+      </div>
+      <div class="tools-grid">
+        <a href="add-watermark.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-font"></i></div><h3>Add Text Watermark</h3><p>Stamp customized text over your PDF.</p></a>
+        <a href="add-image-watermark.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-image-portrait"></i></div><h3>Add Image Watermark</h3><p>Overlay a logo or image file.</p></a>
+        <a href="add-page-numbers.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-list-ol"></i></div><h3>Add Page Numbers</h3><p>Insert basic numeric sequences.</p></a>
+        <a href="add-header-footer.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-heading"></i></div><h3>Add Header/Footer</h3><p>Append global layout texts cleanly.</p></a>
+        <a href="metadata-viewer.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-circle-info"></i></div><h3>View Metadata</h3><p>Read internal document descriptors.</p></a>
+        <a href="metadata-editor.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-pen-to-square"></i></div><h3>Edit Metadata</h3><p>Overwrite Authors, Titles, and basic flags.</p></a>
+        <a href="metadata-remover.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-eraser"></i></div><h3>Remove Metadata</h3><p>Scrub all associated tags safely.</p></a>
+        <a href="pdf-to-text.html" class="tool-card"><div class="icon-container"><i class="fa-regular fa-file-word"></i></div><h3>Extract Text</h3><p>Pull raw unformatted strings from PDFs.</p></a>
+      </div>
+    </section>
+
+    <!-- Security Tools -->
+    <section class="category-section">
+      <div class="category-header">
+        <h2 class="category-title"><i class="fa-solid fa-shield-halved"></i> Security & Layout</h2>
+        <hr class="category-divider">
+      </div>
+      <div class="tools-grid">
+        <a href="protect-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-lock"></i></div><h3>Protect PDF</h3><p>Lock your PDF with a password utilizing secure encryption.</p></a>
+        <a href="crop-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-crop-simple"></i></div><h3>Crop PDF</h3><p>Trim the page margins (adjusts viewBox).</p></a>
+        <a href="resize-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-compress"></i></div><h3>Resize PDF</h3><p>Force document into Standard A4.</p></a>
+        <a href="change-orientation.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-arrows-rotate"></i></div><h3>Change Orientation</h3><p>Swap Portrait and Landscape.</p></a>
+        <a href="rotate.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-rotate-right"></i></div><h3>Rotate PDF</h3><p>Spin document pages precisely by 90 degrees.</p></a>
+        <a href="compress.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-compress"></i></div><h3>Compress PDF</h3><p>Basic optimization of file structures to reduce bloat.</p></a>
+        <a href="preview-pdf.html" class="tool-card"><div class="icon-container"><i class="fa-solid fa-eye"></i></div><h3>Preview PDF</h3><p>Live render your PDF natively before final processing.</p></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <i class="fa-solid fa-file-pdf"></i> PDF Tools
+        </div>
+        <p style="margin-top:1rem;color:var(--text-secondary);max-width:300px;">
+          The ultimate suite of completely free, secure, and client-side PDF tools. No servers, no tracking.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="merge.html">Merge PDF</a></li>
+          <li><a href="split.html">Split PDF</a></li>
+          <li><a href="compress.html">Compress PDF</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+          <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+          <li><a href="txt-to-pdf.html">TXT to PDF</a></li>
+          <li><a href="metadata-editor.html">Edit Metadata</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PDF Tools. Built with fully vanilla client-side frameworks.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
